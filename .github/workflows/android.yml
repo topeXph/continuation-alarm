@@ -30,7 +30,10 @@ jobs:
       - name: Build APK
         run: gradle -p ContinuationAlarm assembleDebug
 
+      - name: Rename APK
+        run: cp ContinuationAlarm/app/build/outputs/apk/debug/app-debug.apk "ContinuationAlarm by SanyDava.apk"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: ContinuationAlarm-APK
-          path: ContinuationAlarm/app/build/outputs/apk/debug/app-debug.apk
+          name: ContinuationAlarm-by-SanyDava
+          path: "ContinuationAlarm by SanyDava.apk"
